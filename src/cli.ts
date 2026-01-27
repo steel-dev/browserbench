@@ -23,13 +23,13 @@ async function main() {
   for (const providerName of providerNames) {
     const provider = resolveProvider(providerName);
     const out = outArg || `results/${providerName}.jsonl`;
-    
+
     // Nuke existing file before starting
     if (fs.existsSync(out)) {
       fs.unlinkSync(out);
       console.error(`[RESET] Deleted existing ${out}`);
     }
-    
+
     await runLoop(provider, { runs, url, out, rate });
   }
 }
