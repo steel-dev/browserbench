@@ -132,7 +132,7 @@ export async function runLoop(
   { runs, url, out, rate }: { runs: number; url: string; out: string; rate?: number }
 ) {
   const minIntervalMs = rate ? (60 / rate) * 1000 : 0; // minimum ms between sessions
-  
+
   if (rate) {
     console.error(`[RATE_LIMIT] Throttling to ${rate} sessions/min (${(minIntervalMs / 1000).toFixed(1)}s interval)`);
   }
