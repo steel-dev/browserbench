@@ -9,7 +9,7 @@ This repo measures the minimal end‑to‑end lifecycle for a remote, provider�
 - Navigate to a URL (wait for `domcontentloaded`)
 - Release the session (control plane)
 
-Providers included: `STEEL`, `KERNEL`, `BROWSERBASE`, `HYPERBROWSER`, `ANCHORBROWSER`.
+Providers included: `STEEL`, `KERNEL`, `NOTTE`, `BROWSERBASE`, `HYPERBROWSER`, `ANCHORBROWSER`.
 
 ## Results at a glance (from included sample results)
 
@@ -21,6 +21,7 @@ These summary stats were computed from the sample 5,000‑run result files under
 | :-----------: | -------: | ----------: | --------: | --------: |
 |    KERNEL     |   793.84 |      776.00 |  1,006.00 |  1,105.00 |
 |     STEEL     |   894.13 |      867.00 |  1,090.00 |  1,340.05 |
+|     NOTTE     | 1,067.22 |    1,015.00 |  1,371.00 |  1,718.10 |
 |  BROWSERBASE  | 2,966.87 |    2,888.00 |  3,886.00 |  4,309.12 |
 | HYPERBROWSER  | 3,657.11 |    3,665.50 |  5,338.00 |  6,695.05 |
 | ANCHORBROWSER | 8,001.29 |    7,919.00 | 11,561.00 | 13,957.14 |
@@ -31,6 +32,7 @@ These summary stats were computed from the sample 5,000‑run result files under
 | :-----------: | -------: | ------: | -------: | -------: | -------------: | ---------: |
 |    KERNEL     |    36.64 |  288.30 |   434.15 |    34.77 |       71.41 ms |       9.0% |
 |     STEEL     |   181.57 |  174.64 |   490.29 |    47.62 |      229.19 ms |      25.6% |
+|     NOTTE     |   416.45 |  113.00 |   364.30 |   173.46 |      589.91 ms |      55.3% |
 |  BROWSERBASE  |   212.83 | 1794.42 |   745.08 |   214.55 |      427.38 ms |      14.4% |
 | HYPERBROWSER  | 1,731.63 |  347.60 |   377.89 | 1,199.98 |    2,931.61 ms |      80.2% |
 | ANCHORBROWSER | 3,796.55 |  184.29 | 1,259.66 | 2,760.79 |    6,557.34 ms |      82.0% |
@@ -39,6 +41,7 @@ Reliability (5,000 attempts/provider):
 
 - Kernel: 100% success (0 failures)
 - Steel: 100% success (0 failures)
+- Notte: 99.8% success (10 failures)
 - Browserbase: 100% success (0 failures)
 - Hyperbrowser: 100% success (0 failures)
 - AnchorBrowser: 97.34% success (133 failures)
@@ -185,3 +188,4 @@ The SQL reads `results/*.jsonl` with `format='newline_delimited'` and uses `try_
 ## License
 
 MIT
+
