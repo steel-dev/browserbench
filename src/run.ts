@@ -69,19 +69,31 @@ export async function runSingleSession(
       );
     }
 
-    stage = "connect_over_cdp";
-    const t1 = nowNs();
-    browser = await chromium.connectOverCDP(cdpUrl);
-    result.session_connect_ms = msSince(t1);
-    console.error(`[Browser connected] ${result.session_connect_ms}ms`);
+    if (provider.navigate) {
+      stage = "connect_over_cdp";
+      result.session_connect_ms = 0;
+      console.error(`[Browser connected] skipped (non-CDP provider)`);
 
-    stage = "page_goto";
-    const t2 = nowNs();
-    const context = browser.contexts()[0] || (await browser.newContext());
-    const page = context.pages()[0] || (await context.newPage());
-    await page.goto(url, { waitUntil: "domcontentloaded" });
-    result.page_goto_ms = msSince(t2);
-    console.error(`[Page visited] ${result.page_goto_ms}ms`);
+      stage = "page_goto";
+      const t2 = nowNs();
+      await provider.navigate(id, url);
+      result.page_goto_ms = msSince(t2);
+      console.error(`[Page visited] ${result.page_goto_ms}ms`);
+    } else {
+      stage = "connect_over_cdp";
+      const t1 = nowNs();
+      browser = await chromium.connectOverCDP(cdpUrl);
+      result.session_connect_ms = msSince(t1);
+      console.error(`[Browser connected] ${result.session_connect_ms}ms`);
+
+      stage = "page_goto";
+      const t2 = nowNs();
+      const context = browser.contexts()[0] || (await browser.newContext());
+      const page = context.pages()[0] || (await context.newPage());
+      await page.goto(url, { waitUntil: "domcontentloaded" });
+      result.page_goto_ms = msSince(t2);
+      console.error(`[Page visited] ${result.page_goto_ms}ms`);
+    }
 
     result.success = true;
   } catch (e: any) {
