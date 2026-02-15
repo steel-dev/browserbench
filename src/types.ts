@@ -3,7 +3,8 @@ export type ProviderName =
   | "BROWSERBASE"
   | "ANCHORBROWSER"
   | "HYPERBROWSER"
-  | "KERNEL";
+  | "KERNEL"
+  | "OWL";
 
 export type MetricRecord = {
   created_at: string;
@@ -27,4 +28,5 @@ export interface ProviderClient {
   readonly name: ProviderName;
   create(): Promise<ProviderSession>;
   release(id: string): Promise<void>;
+  navigate?(id: string, url: string): Promise<void>;
 }
