@@ -9,7 +9,9 @@ This repo measures the minimal end‑to‑end lifecycle for a remote, provider�
 - Navigate to a URL (wait for `domcontentloaded`)
 - Release the session (control plane)
 
-Providers included: `STEEL`, `KERNEL`, `BROWSERBASE`, `HYPERBROWSER`, `ANCHORBROWSER`.
+Providers included: `OWL`, `STEEL`, `KERNEL`, `BROWSERBASE`, `HYPERBROWSER`, `ANCHORBROWSER`.
+
+> **Note:** Owl Browser uses its own HTTP API instead of CDP. The benchmark skips the Playwright CDP connect step (`session_connect_ms = 0`) and uses the provider's native navigation. All other metrics are measured identically.
 
 ## Results at a glance (from included sample results)
 
@@ -19,6 +21,7 @@ These summary stats were computed from the sample 5,000‑run result files under
 
 |   Provider    | Avg (ms) | Median (ms) |  p95 (ms) |  p99 (ms) |
 | :-----------: | -------: | ----------: | --------: | --------: |
+|      OWL      |   563.18 |      506.00 |    697.00 |    843.06 |
 |    KERNEL     |   793.84 |      776.00 |  1,006.00 |  1,105.00 |
 |     STEEL     |   894.13 |      867.00 |  1,090.00 |  1,340.05 |
 |  BROWSERBASE  | 2,966.87 |    2,888.00 |  3,886.00 |  4,309.12 |
@@ -29,6 +32,7 @@ These summary stats were computed from the sample 5,000‑run result files under
 
 |   Provider    |   Create | Connect |     Goto |  Release | Create+Release | % of Total |
 | :-----------: | -------: | ------: | -------: | -------: | -------------: | ---------: |
+|      OWL      |    11.62 |    0.00 |   540.86 |    10.70 |       22.32 ms |       4.0% |
 |    KERNEL     |    36.64 |  288.30 |   434.15 |    34.77 |       71.41 ms |       9.0% |
 |     STEEL     |   181.57 |  174.64 |   490.29 |    47.62 |      229.19 ms |      25.6% |
 |  BROWSERBASE  |   212.83 | 1794.42 |   745.08 |   214.55 |      427.38 ms |      14.4% |
@@ -37,6 +41,7 @@ These summary stats were computed from the sample 5,000‑run result files under
 
 Reliability (5,000 attempts/provider):
 
+- Owl: 100% success (0 failures)
 - Kernel: 100% success (0 failures)
 - Steel: 100% success (0 failures)
 - Browserbase: 100% success (0 failures)
@@ -80,6 +85,10 @@ HYPERBROWSER_API_KEY=...
 
 # Anchorbrowser
 ANCHORBROWSER_API_KEY=...
+
+# Owl Browser
+OWL_ENDPOINT=...
+OWL_HTTP_TOKEN=...
 ```
 
 4. Run
@@ -171,7 +180,8 @@ The SQL reads `results/*.jsonl` with `format='newline_delimited'` and uses `try_
 
 ## Reproducing the methodology
 
-- Playwright `chromium.connectOverCDP` is used against each provider’s CDP endpoint.
+- Playwright `chromium.connectOverCDP` is used against each provider's CDP endpoint.
+- Owl Browser uses its own HTTP API instead of CDP; `session_connect_ms` is reported as 0 and `page_goto_ms` is measured via the provider's native navigate call (waits for `domcontentloaded`).
 - No provider‑specific performance tuning or non‑default settings were applied.
 - Only the first navigation (`domcontentloaded`) is measured; real agents do more work.
 - Ten warm‑up iterations are run prior to measurement to reduce cold effects.
